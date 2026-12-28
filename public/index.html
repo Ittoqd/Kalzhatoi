@@ -346,9 +346,25 @@
       .map-card .button { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+    body { font-style: italic; }
+    button, input, textarea, select { font: inherit; font-style: inherit; }
+    .music-toggle {
+      position: fixed; z-index: 10; right: 16px; bottom: 16px;
+      border: 1px solid rgba(238,220,174,.8); border-radius: 999px;
+      padding: 11px 16px; color: #f9f2e5; background: #10382f;
+      box-shadow: 0 5px 20px rgba(20,31,25,.25); cursor: pointer;
+      font-size: 14px; font-weight: 600;
+    }
+    .music-toggle:hover { background: #16463a; }
+    .music-toggle:focus-visible { outline: 3px solid #d6bd83; outline-offset: 3px; }
+    @media (max-width: 480px) { .music-toggle { right: 10px; bottom: 10px; font-size: 12px; } }
   </style>
 </head>
 <body>
+  <audio id="bg-music" loop preload="none">
+    <source src="/audio/dombra-celebration.wav" type="audio/wav">
+  </audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">♫ Включить музыку</button>
   <main class="page-shell">
     <div class="paper-frame">
       <article class="invitation" aria-labelledby="event-title">
@@ -478,6 +494,27 @@
         } finally {
           submit.disabled = false;
           submit.innerHTML = 'Растау <span aria-hidden="true">→</span>';
+        }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      const music = document.getElementById('bg-music');
+      const toggle = document.getElementById('music-toggle');
+      toggle.addEventListener('click', async function () {
+        if (music.paused) {
+          try {
+            await music.play();
+            toggle.textContent = '♫ Выключить музыку';
+            toggle.setAttribute('aria-pressed', 'true');
+          } catch (_) {
+            toggle.textContent = '♫ Нажмите, чтобы включить';
+          }
+        } else {
+          music.pause();
+          toggle.textContent = '♫ Включить музыку';
+          toggle.setAttribute('aria-pressed', 'false');
         }
       });
     })();
