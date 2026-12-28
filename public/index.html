@@ -362,7 +362,7 @@
 </head>
 <body>
   <audio id="bg-music" loop preload="none">
-    <source src="/audio/dombra-celebration.wav" type="audio/wav">
+    <source src="audio/dombra-celebration.wav" type="audio/wav">
   </audio>
   <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">♫ Включить музыку</button>
   <main class="page-shell">
@@ -468,6 +468,13 @@
       const form = document.getElementById('rsvp-form');
       const submit = document.getElementById('rsvp-submit');
       const status = document.getElementById('rsvp-status');
+      const isGitHubPages = window.location.hostname.endsWith('.github.io');
+      if (isGitHubPages) {
+        form.querySelector('#full-name').disabled = true;
+        submit.disabled = true;
+        status.textContent = 'Онлайн растау бұл сайтта қолжетімсіз. Қатысуыңызды ұйымдастырушыларға тікелей хабарлаңыз.';
+        status.style.color = '#f3c9b9';
+      }
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const fullName = document.getElementById('full-name').value.trim();
